@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur Automatique d'Ebook chez Marc</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-book text-indigo-600 text-3xl"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">Générateur Automatique d'Ebook chez Marc</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Gratuit pour le moment</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                        3¢ avec MoMo bientôt
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <section class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Créez votre Ebook en quelques secondes</h2>
+                    <p class="text-gray-600">Entrez simplement le titre de votre ebook et nous le générerons automatiquement pour vous</p>
+                </div>
+
+                <form id="ebookForm" class="space-y-6">
+                    <div>
+                        <label for="ebookTitle" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-heading mr-2"></i>Titre de votre Ebook
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ebookTitle" 
+                            name="ebookTitle"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                            placeholder="Ex: Les secrets du marketing digital..."
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="ebookCategory" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-folder mr-2"></i>Catégorie (optionnel)
+                        </label>
+                        <select 
+                            id="ebookCategory" 
+                            name="ebookCategory"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                        >
+                            <option value="">Sélectionner une catégorie</option>
+                            <option value="business">Business</option>
+                            <option value="technology">Technologie</option>
+                            <option value="health">Santé</option>
+                            <option value="education">Éducation</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="selfhelp">Développement personnel</option>
+                        </select>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="coverStyle" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-palette mr-2"></i>Style de Couverture
+                            </label>
+                            <select 
+                                id="coverStyle" 
+                                name="coverStyle"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                            >
+                                <option value="modern">Moderne</option>
+                                <option value="classic">Classique</option>
+                                <option value="minimalist">Minimaliste</option>
+                                <option value="bold">Audacieux</option>
+                                <option value="elegant">Élégant</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="colorScheme" class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-paint-brush mr-2"></i>Palette de Couleurs
+                            </label>
+                            <select 
+                                id="colorScheme" 
+                                name="colorScheme"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                            >
+                                <option value="blue">Bleu Professionnel</option>
+                                <option value="green">Vert Nature</option>
+                                <option value="purple">Violet Créatif</option>
+                                <option value="red">Rouge Passion</option>
+                                <option value="gold">Or Luxueux</option>
+                                <option value="black">Noir Élégant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="authorName" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-2"></i>Nom de l'Auteur (optionnel)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="authorName" 
+                            name="authorName"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                            placeholder="Votre nom..."
+                        >
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition duration-200 transform hover:scale-105 flex items-center justify-center space-x-2"
+                    >
+                        <i class="fas fa-magic"></i>
+                        <span>Générer mon Ebook</span>
+                    </button>
+                </form>
+
+                <div id="loadingSpinner" class="hidden text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+                    <p class="mt-4 text-gray-600">Génération de votre ebook en cours...</p>
+                </div>
+
+                <div id="resultSection" class="hidden mt-8">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-green-800 mb-4">
+                            <i class="fas fa-check-circle mr-2"></i>Votre Ebook est prêt !
+                        </h3>
+                        <div id="ebookPreview" class="mb-4"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button id="downloadBtn" class="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200">
+                                <i class="fas fa-download mr-2"></i>Ebook
+                            </button>
+                            <button id="downloadCoverBtn" class="bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-200">
+                                <i class="fas fa-image mr-2"></i>Couverture
+                            </button>
+                            <button id="previewBtn" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">
+                                <i class="fas fa-eye mr-2"></i>Aperçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto mt-12">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <i class="fas fa-bolt text-yellow-500 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">Rapide</h3>
+                    <p class="text-gray-600 text-sm">Génération instantanée de votre ebook</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <i class="fas fa-robot text-blue-500 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">Automatique</h3>
+                    <p class="text-gray-600 text-sm">Contenu généré par IA</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <i class="fas fa-gift text-purple-500 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-800 mb-2">Gratuit</h3>
+                    <p class="text-gray-600 text-sm">Aucun coût pour le moment</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <p>&copy; 2024 Générateur Automatique d'Ebook chez Marc. Tous droits réservés.</p>
+                <p class="mt-2 text-gray-400 text-sm">Le paiement par MoMo sera disponible prochainement</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
